@@ -1,0 +1,6 @@
+[package]
+name = "safe-email-gate"
+description = "Validates Safe Email worker frames for invoice review"
+version.workspace = true
+edition.workspace = true
+publish = false

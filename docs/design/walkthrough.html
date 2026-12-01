@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Email</title>
+<style>
+:root{--bg:#fbfbf9;--fg:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--card:#ffffff;--accent:#2f5fd0;--accent-bg:#eef2fc}
+@media (prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#ececee;--muted:#a0a0a8;--line:#2c2d32;--card:#1d1e22;--accent:#8aa8ff;--accent-bg:#232a40}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.bar{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.toggle button{border:0;background:transparent;color:var(--muted);font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:8px 14px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+main{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+[data-l]{display:none}
+html[data-lang="en"] [data-l="en"],html[data-lang="ko"] [data-l="ko"]{display:block}
+h1{font-size:1.7rem;line-height:1.3;margin:0 0 6px}
+h2{font-size:1.2rem;margin:36px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:1.02rem;margin:22px 0 6px}
+p,li{margin:6px 0}
+ul,ol{padding-left:22px}
+.meta{color:var(--muted);font-size:.9rem;margin-bottom:20px}
+.tldr{background:var(--accent-bg);border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;margin:16px 0}
+.note{color:var(--muted);font-size:.9rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+a{color:var(--accent)}
+@media print{.bar{display:none}[data-l]{display:block!important}[data-l="ko"]{page-break-before:always}}
+main{max-width:1320px}.tldr{background:none;border:0;padding:0;color:var(--muted)}.desk{background:#121d20;color:#e7efeb;border-radius:16px;overflow:hidden;box-shadow:0 16px 40px #10282122}.app,.work,.flow{display:flex}.app{align-items:center;justify-content:space-between;background:#1b292c;padding:14px 20px;border-bottom:1px solid #354548}.app small,.desk legend,.desk aside small{color:#a1b7b1}.work>*,.flow>*{min-width:0}.desk nav{width:205px;padding:20px 12px;border-right:1px solid #354548}.desk button{cursor:pointer;color:inherit;font:inherit;background:transparent;border:1px solid transparent;border-radius:7px;padding:9px}.desk nav button{display:block;text-align:left;width:100%;margin-bottom:5px}.desk button[aria-pressed=true]{background:#25463d;border-color:#6fa78f;color:#ccffe1}.desk button:focus-visible{outline:2px solid #ffd184}.desk section{flex:1;padding:22px}.desk h3{margin:0 0 16px}.desk aside{width:250px;border-left:1px solid #354548;background:#192527;padding:20px}.flow{flex-wrap:wrap;align-items:center;gap:5px}.flow button{background:#213033;font-size:13px}.flow button:disabled{opacity:.42;cursor:default}.record{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:22px 0}.record code{display:block;color:#c7edda;white-space:pre-wrap}.record>div{background:#202e31;border:1px solid #354548;border-radius:8px;padding:13px}.desk .hold{color:#ffcb92}.desk fieldset{border:0;padding:0;margin:0}.desk legend{font-size:12px;margin-bottom:10px}.desk output{display:block;margin:12px 0;color:#bee6cf}.work{min-height:330px}article>details{margin-top:15px}summary{cursor:pointer}article>details>div[style]{color:#183e33}@media(max-width:900px){.work{flex-wrap:wrap}.desk nav{width:100%;border-bottom:1px solid #354548}.desk nav button{display:inline-block;width:auto}.desk aside{width:100%;border-top:1px solid #354548}.desk section{flex-basis:100%}}@media(max-width:480px){.record{grid-template-columns:1fr}.record>b{transform:rotate(90deg);justify-self:center}.desk section{padding:14px}}</style>
+</head>
+<body>
+<div class="bar"><div class="toggle" role="group" aria-label="Language">
+<button type="button" data-set="en">EN</button><button type="button" data-set="ko">한국어</button>
+</div></div>
+<main>
+<article data-l="en" lang="en">
+<h1>Safe Email</h1><div class="tldr">Review a candidate invoice in Notion without opening the original message on a finance laptop.</div><div class="desk"><div class="app"><b>Trace a message</b><small>Interactive example</small></div><div class="work"><nav><fieldset><legend>Choose an input</legend><button data-case="0">Invoice PDF</button><button data-case="1">Encrypted ZIP</button><button data-case="2">Unexpected field</button></fieldset></nav><section><fieldset><legend>Inspect a step</legend><div class="flow"><button data-step="0">Collect</button><span aria-hidden="true">›</span><button data-step="1">Extract</button><span aria-hidden="true">›</span><button data-step="2">Validate</button><span aria-hidden="true">›</span><button data-step="3">AI review</button><span aria-hidden="true">›</span><button data-step="4">Verify</button></div></fieldset><div class="record"><div><small>Input</small><code></code></div><b>→</b><div><small>Output</small><code></code></div></div><output aria-live="polite"></output></section><aside><small>Trust boundary</small><p></p></aside></div></div><details><summary>Architecture notes and Rust source</summary><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>1　Gmail · read-only collector → sealed raw store</strong></div><p>Only the collector holds the Gmail token. It fetches raw MIME without loading images or following links. Restrict raw-store access and expire originals under the finance retention policy.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>2　Disposable VM · one message per job → static extraction</strong></div><p>Give each VM one object, no credentials, host mounts or network. Cap bytes, nesting, memory and time. Decode supported MIME parts and extract PDF text offline. Hold encrypted files, archives, unknown formats and parser failures. Destroy the VM after each job.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>3　Independent Rust gate → typed candidate store</strong></div><p>Treat VM output as hostile. Rebuild a fresh record from allowlisted fields outside the VM. Original HTML, PDFs, filenames and URLs stay behind. The sample accepts a supplier code, currency and integer minor units. Unrepresentable input goes to quarantine.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>4　Tool-free AI · uncertain candidates → invoice / other / unsure</strong></div><p>Use deterministic routing first. Give the model only typed fields when classification is ambiguous. Enforce a closed output enum, no tools or write access. Insufficient evidence stays in human review. Reading text can manipulate a model’s decisions. Host infection requires a separate software or execution path.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>5　Review queue → human verifies → scoped Notion writer</strong></div><p>A reviewer checks issuer and amount against an independently opened vendor account. The writer upserts by a trusted ingestion ID into the designated invoice database. Store a derived summary. For original evidence, retrieve the PDF separately from the vendor portal.</p><p>Example · V01, USD, 1200 becomes a candidate for USD 12.00. A forged amount can pass the schema. Verification still matters.</p><h2>Executable slice · independent gate</h2><p>Only stage 3 runs in this demo. Input cap → main; schema check → validate; rebuilt record → Candidate; review or quarantine → main.</p><code>rustc safe_email.rs -o gate</code><br><code>printf %s 'v1|V01|USD|1200' | ./gate</code><details><summary>safe_email.rs</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">// Run outside the disposable worker. stdin is an untrusted worker frame.
+// Wire format (ASCII, no newline): schema|supplier code|currency|minor units
+use std::io::{self, Read};
+
+struct Candidate {
+    supplier: &amp;&#x27;static str,
+    currency: &amp;&#x27;static str,
+    minor: u64,
+}
+
+fn validate(frame: &amp;[u8]) -&gt; Option&lt;Candidate&gt; {
+    if frame.len() &gt; 64 {
+        return None;
+    }
+    let mut fields = std::str::from_utf8(frame).ok()?.split(&#x27;|&#x27;);
+    if fields.next()? != &quot;v1&quot; {
+        return None;
+    }
+    let supplier = match fields.next()? {
+        &quot;V01&quot; =&gt; &quot;V01&quot;,
+        &quot;V02&quot; =&gt; &quot;V02&quot;,
+        _ =&gt; return None,
+    };
+    let currency = match fields.next()? {
+        &quot;USD&quot; =&gt; &quot;USD&quot;,
+        &quot;KRW&quot; =&gt; &quot;KRW&quot;,
+        _ =&gt; return None,
+    };
+    let digits = fields.next()?;
+    if fields.next().is_some() || digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let minor = digits.parse().ok()?;
+    Some(Candidate {
+        supplier,
+        currency,
+        minor,
+    })
+}
+
+fn main() {
+    let mut frame = Vec::new();
+    let read_ok = io::stdin().take(65).read_to_end(&amp;mut frame).is_ok();
+    if let Some(c) = read_ok.then(|| validate(&amp;frame)).flatten() {
+        println!(&quot;REVIEW {} {} {}&quot;, c.supplier, c.currency, c.minor);
+    } else {
+        eprintln!(&quot;QUARANTINE&quot;);
+        std::process::exit(1);
+    }
+}
+</pre></details>
+</details></article>
+<article data-l="ko" lang="ko">
+<h1>Safe Email</h1><div class="tldr">재무 담당자는 업무용 PC에서 원본 메일을 열지 않고 Notion에서 인보이스 후보를 검토합니다.</div><div class="desk"><div class="app"><b>메일 한 통의 처리 경로</b><small>예시 시뮬레이션</small></div><div class="work"><nav><fieldset><legend>입력 사례 선택</legend><button data-case="0">인보이스 PDF</button><button data-case="1">암호 ZIP</button><button data-case="2">예상 밖 필드</button></fieldset></nav><section><fieldset><legend>처리 단계 선택</legend><div class="flow"><button data-step="0">수집</button><span aria-hidden="true">›</span><button data-step="1">정적 추출</button><span aria-hidden="true">›</span><button data-step="2">반출 검사</button><span aria-hidden="true">›</span><button data-step="3">AI 분류</button><span aria-hidden="true">›</span><button data-step="4">사람 확인</button></div></fieldset><div class="record"><div><small>입력</small><code></code></div><b>→</b><div><small>출력</small><code></code></div></div><output aria-live="polite"></output></section><aside><small>권한과 격리 경계</small><p></p></aside></div></div><details><summary>단계별 설계와 Rust 소스</summary><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>1　Gmail 읽기 전용 수집기 → 원본 격리 저장소</strong></div><p>Gmail 토큰은 수집기만 보유합니다. 원격 이미지나 링크를 열지 않고 원본 MIME을 가져옵니다. 원본 접근을 제한하고 재무 보존 정책에 맞춰 만료시킵니다.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>2　일회용 VM · 메일 한 통 → 정적 추출</strong></div><p>VM에는 원본 한 건만 주고 자격 증명·호스트 공유 폴더·네트워크를 차단합니다. 파일 크기·중첩·메모리·시간을 제한합니다. 지원하는 MIME과 PDF 텍스트만 오프라인으로 추출합니다. 암호 파일·압축 파일·미지원 형식·파싱 오류는 보류하고 VM을 폐기합니다.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>3　독립 Rust 검사기 → 정해진 필드만 저장</strong></div><p>VM이 침해됐다고 가정하고 외부 검사기가 허용 필드만으로 새 레코드를 만듭니다. 원본 HTML·PDF·파일명·URL은 격리에 남깁니다. 예제는 공급자 코드·통화·최소 화폐 단위 정수만 받습니다. 규격 밖 입력은 격리합니다.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>4　도구 없는 AI · 모호한 후보 → 인보이스 / 기타 / 불확실</strong></div><p>먼저 규칙으로 분류하고 모호한 후보의 제한된 필드만 AI에 전달합니다. 응답은 세 가지 값으로 검증하고 도구·쓰기 권한은 주지 않습니다. 근거가 부족하면 사람이 검토합니다. 메일 속 지시는 AI 판단을 조작할 수 있습니다. PC 감염에는 별도의 취약점이나 실행 경로가 필요합니다.</p><div style="border-left:4px solid #24766b;background:#eef6f3;padding:10px 14px;margin-top:12px"><strong>5　검토 대기 → 사람 확인 → 지정 Notion DB 기록</strong></div><p>담당자가 직접 접속한 공급자 계정에서 발행처·금액을 대조합니다. 기록기는 수집기가 발급한 ID로 지정 인보이스 DB에 요약을 한 번만 반영합니다. 원본 증빙이 필요하면 공급자 포털에서 별도로 받습니다.</p><p>예시 · V01, USD, 1200은 12달러 검토 후보입니다. 위조한 금액도 형식 검사를 통과할 수 있어 대조가 필요합니다.</p><h2>실행 예제 · 독립 검사기</h2><p>예제 구현 범위는 3단계입니다. 입력 상한 → main, 필드 검사 → validate, 새 레코드 → Candidate, 검토·격리 분기 → main입니다.</p><code>rustc safe_email.rs -o gate</code><br><code>printf %s 'v1|V01|USD|1200' | ./gate</code><details><summary>safe_email.rs</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">// Run outside the disposable worker. stdin is an untrusted worker frame.
+// Wire format (ASCII, no newline): schema|supplier code|currency|minor units
+use std::io::{self, Read};
+
+struct Candidate {
+    supplier: &amp;&#x27;static str,
+    currency: &amp;&#x27;static str,
+    minor: u64,
+}
+
+fn validate(frame: &amp;[u8]) -&gt; Option&lt;Candidate&gt; {
+    if frame.len() &gt; 64 {
+        return None;
+    }
+    let mut fields = std::str::from_utf8(frame).ok()?.split(&#x27;|&#x27;);
+    if fields.next()? != &quot;v1&quot; {
+        return None;
+    }
+    let supplier = match fields.next()? {
+        &quot;V01&quot; =&gt; &quot;V01&quot;,
+        &quot;V02&quot; =&gt; &quot;V02&quot;,
+        _ =&gt; return None,
+    };
+    let currency = match fields.next()? {
+        &quot;USD&quot; =&gt; &quot;USD&quot;,
+        &quot;KRW&quot; =&gt; &quot;KRW&quot;,
+        _ =&gt; return None,
+    };
+    let digits = fields.next()?;
+    if fields.next().is_some() || digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let minor = digits.parse().ok()?;
+    Some(Candidate {
+        supplier,
+        currency,
+        minor,
+    })
+}
+
+fn main() {
+    let mut frame = Vec::new();
+    let read_ok = io::stdin().take(65).read_to_end(&amp;mut frame).is_ok();
+    if let Some(c) = read_ok.then(|| validate(&amp;frame)).flatten() {
+        println!(&quot;REVIEW {} {} {}&quot;, c.supplier, c.currency, c.minor);
+    } else {
+        eprintln!(&quot;QUARANTINE&quot;);
+        std::process::exit(1);
+    }
+}
+</pre></details>
+</details></article>
+</main>
+<script>
+(function(){
+  var root=document.documentElement, titles={en:"Safe Email",ko:"Safe Email"};
+  function set(l){root.dataset.lang=l;root.lang=l;document.title=titles[l];
+    document.querySelectorAll('[data-set]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+    try{localStorage.setItem('lang',l)}catch(e){}}
+  var q=new URLSearchParams(location.search).get('lang'), s=null;
+  try{s=localStorage.getItem('lang')}catch(e){}
+  set(q==='en'||q==='ko'?q:(s==='en'||s==='ko'?s:root.dataset.lang));
+  document.querySelectorAll('[data-set]').forEach(function(b){b.onclick=function(){set(b.dataset.set)}});
+})();
+</script>
+<script>document.querySelectorAll('.desk').forEach(d=>{
+ const ko=d.closest('article').lang==='ko', t=(a,b)=>ko?b:a;
+ const steps=[...d.querySelectorAll('[data-step]')],cases=[...d.querySelectorAll('[data-case]')];
+ let c=0,i=2;
+ function draw(){
+ const last=[4,1,2][c],held=c!==0&&i===last;
+ const file=['invoice.pdf','invoice.zip','invoice.pdf'][c],frame='v1|V01|USD|1200'+(c===2?'|extra':'');
+ const rows=[
+ ['Gmail MIME',file,t('Only the collector holds the read-only Gmail token.','읽기 전용 Gmail 토큰은 수집기만 보유합니다.')],
+ [file,c===1?'QUARANTINE':frame,t('One disposable VM per message. Network, credentials and host mounts are disabled.','메일마다 새 VM을 사용합니다. 네트워크·자격 증명·호스트 공유 폴더는 차단합니다.')],
+ [frame,c===2?'QUARANTINE':'REVIEW V01 USD 1200',t('The Rust gate runs outside the VM. It rebuilds a record using three allowed fields.','VM 밖의 Rust 검사기가 허용된 세 필드로 레코드를 다시 만듭니다.')],
+ ['V01 · USD · 1200',t('Unsure → reviewer','불확실 → 검토자'),t('Ambiguous cases only. The model receives typed fields and has no tools or write access.','규칙으로 분류하기 어려울 때만 호출합니다. AI는 제한된 필드만 받고 도구·쓰기 권한은 없습니다.')],
+ [t('Candidate + vendor portal','검토 후보 + 공급자 포털'),t('Verified → Notion','대조 완료 → Notion'),t('A reviewer confirms issuer and amount in the vendor account. Only the scoped writer can record the summary.','담당자가 공급자 계정에서 발행처와 금액을 확인하면 전용 기록기가 요약을 저장합니다.')]];
+ cases.forEach((b,n)=>b.setAttribute('aria-pressed',n===c));steps.forEach((b,n)=>{b.disabled=n>last;b.setAttribute('aria-pressed',n===i)});
+ const codes=d.querySelectorAll('code');codes[0].textContent=rows[i][0];codes[1].textContent=rows[i][1];d.querySelector('aside p').textContent=rows[i][2];
+ const o=d.querySelector('output');o.className=held?'hold':'';o.textContent=held?(c===1?t('Stopped · encrypted archive cannot be inspected.','격리 · 암호 파일은 내용을 검사할 수 없습니다.'):t('Stopped · extra field rejected by the gate.','격리 · 허용하지 않은 추가 필드입니다.')):t('Selected step · ','선택한 단계 · ')+steps[i].textContent;
+ }
+ cases.forEach((b,n)=>b.onclick=()=>{c=n;i=[2,1,2][n];draw()});steps.forEach((b,n)=>b.onclick=()=>{i=n;draw()});draw();
+});</script></body>
+</html>

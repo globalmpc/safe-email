@@ -1,0 +1,4 @@
+Name,Ingestion ID,Supplier,Currency,Minor Units,Classification,Review Status
+Example – pending invoice,example-pending,V01,USD,1200,invoice,Pending
+Example – verified invoice,example-verified,V02,KRW,15000,invoice,Verified
+Example – rejected candidate,example-rejected,V01,USD,0,unsure,Rejected

@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/*/
+!crates/*/Cargo.toml
+!crates/*/src/
+!crates/*/src/*.rs
+!crates/host/src/schema.sql
+!guest/
+!guest/init
+!guest/extract.py
+!tests/
+!tests/fixtures/
+!tests/fixtures/demo-message.py

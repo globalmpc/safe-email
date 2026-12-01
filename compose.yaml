@@ -1,0 +1,37 @@
+services:
+  watcher:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      GMAIL_CLIENT_ID: "${GMAIL_CLIENT_ID:-}"
+      GMAIL_CLIENT_SECRET: "${GMAIL_CLIENT_SECRET:-}"
+      GMAIL_REFRESH_TOKEN: "${GMAIL_REFRESH_TOKEN:-}"
+      GMAIL_ACCESS_TOKEN: "${GMAIL_ACCESS_TOKEN:-}"
+      GMAIL_MAILBOX_ID: "${GMAIL_MAILBOX_ID:-}"
+      RAW_RETENTION_SECONDS: "${RAW_RETENTION_SECONDS:-}"
+      GMAIL_WATCH_SUBJECTS: "${GMAIL_WATCH_SUBJECTS:-}"
+      SAFE_EMAIL_MODEL: "${SAFE_EMAIL_MODEL:-}"
+      OLLAMA_URL: "${OLLAMA_URL:-http://localhost:11434}"
+      RAW_STORE_DIR: /data/raw
+      REVIEW_QUEUE_DIR: /review
+    volumes:
+      - raw-store:/data
+      - review-queue:/review
+    stop_grace_period: 120s
+
+  writer:
+    build: .
+    restart: unless-stopped
+    environment:
+      NOTION_TOKEN: "${NOTION_TOKEN:-}"
+      NOTION_DATA_SOURCE_ID: "${NOTION_DATA_SOURCE_ID:-}"
+    command: [writer]
+    volumes:
+      - review-queue:/review:ro
+      - writer-state:/home/node/.safe-email
+
+volumes:
+  raw-store:
+  review-queue:
+  writer-state:

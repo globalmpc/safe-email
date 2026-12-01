@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+docker build --target demo -t safe-email-local-demo .
+exec docker run --rm --network none safe-email-local-demo

@@ -1,0 +1,17 @@
+#!/bin/sh
+set -eu
+/bin/mount -t devtmpfs devtmpfs /dev
+/bin/mount -t proc proc /proc
+/bin/mount -t sysfs sysfs /sys
+/sbin/modprobe virtio_pci
+/sbin/modprobe virtio_blk
+for n in 1 2 3 4 5; do
+    [ ! -b /dev/vda ] || break
+    /bin/sleep 1
+done
+/bin/stty -F /dev/ttyS0 raw -echo
+# The shell opens the input and output descriptors before dropping privileges.
+/usr/bin/setpriv --reuid=65534 --regid=65534 --clear-groups --no-new-privs \
+    /usr/bin/python3 -I -B /extract.py </dev/vda >/dev/ttyS0 2>/dev/null ||
+    printf '%s' QUARANTINE >/dev/ttyS0
+/bin/busybox poweroff -f
