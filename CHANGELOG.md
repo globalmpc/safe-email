@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Documentation
+
+- The README explains the problem Safe Email solves, what each application has proven, and every step of the pipeline, with figures and an animated walkthrough. `docs/figures/render.mjs` renders the still figures.
+
 ### Initial implementation
 
 - Watch a Gmail inbox using read-only OAuth access and configurable subject phrases. SQLite checkpoints let the watcher resume after downtime.
